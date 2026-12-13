@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "28413863d70e350bca31b726adc005b9fb0b620e31b4c6d0d3df1a7bafacd058",
-      "source": {
-        "revision": "f8585b3a773524923d365cbdb8ef1a838f7dd0b7",
-        "path": "README.md",
-        "sha256": "d62f17f84fd53e5e7822bc11442b3846972323cef367321bde34046819bb7920",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Erdős and Graham, Section 8, printed page 74, second question immediately after the definition of the maximum.",
-        "prior_credit": "Erdős and Graham recorded the exact divergence question. Bloom's index credits Erdős, Eggleton, and Selfridge for E385 as a whole. Erdős's 1979 paper mentions related work with Eggleton and Selfridge and suggests a stronger square-root-scale lower bound. Tao gave a sufficient condition on semiprime gaps and discussed the sieve parity barrier."
-      },
       "reading": {
         "en": {
           "statement": "Does $F(n)-n\\to+\\infty$ as $n\\to\\infty$? Equivalently, for each nonnegative integer $k$, is there an integer $N\\ge5$ such that $F(n)>n+k$ for every integer $n\\ge N$?",
@@ -36,7 +23,44 @@
           "title": "合数及其最小素因子之和超过截点的差趋于无穷（Erdős 第 385 题第二问）",
           "value": "趋于无穷要求超过每个固定阈值，并且在对应的截点之后一直成立。这给出了第二问可验证的证明和否证范围。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=N 包括在尾部。n=5 时 F(5)=6，n=8 时 F(8)=8。等于 n+k 无法满足严格超越，单个失败位置可被提高后的截点排除。",
+        "correspondence": {
+          "conclusion": "对每个固定 k，存在一个自然数截点 N，使每个 n≥N 都有合数 m 满足 n+k<m+p(m)。",
+          "correspondence": "有限非空的合数候选集取得最大值，因此最大值严格超过 n+k 与存在严格超越的候选项等价。非负整数界在实数界中共尾。自然数截断差严格超过 k 也等价于 F(n)>n+k。",
+          "definitions": "p(m) 是 m 的最小素因子。对 n≥5，F(n) 是所有小于 n 的合数给出的 m+p(m) 的最大值。",
+          "hypotheses": "k 为非负整数，N 可依赖 k。每个 n≥N 各自选择满足 1<m<n 的合数见证。将 N 提高到至少 5 即可使用冻结题面的最大值定义。",
+          "reviewer": "site-review-WIal80xiWDI_K2GX2BqrKQPLtz_nl95lag9vwZylXPc",
+          "scope": "第一问及 E430 的合数序列读法对应 k=0。第二问涵盖每个非负整数界。其否定要求同一固定界在无界多个 n 处失败。指定文献未给出第二问的完整证明或否证。",
+          "source_statement": "1980 年专著印本第 74 页在定义 F(n) 后先问最终是否 F(n)>n，随后问 F(n)−n 是否趋于正无穷。冻结题目对应第二问。[印本第 74 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70)"
+        },
+        "dependencies": "冻结目标使用 Mathlib 的自然数素性、最小素因子及序加法。与固定上游的对应依赖有限集取最大值和自然数截断差的逐点等价。新版两语题面与管理详情一致，各十处公式均通过 KaTeX 0.19.1 严格渲染。",
+        "domains": "充分大的整数 n 与自然数 n 的尾部相同。候选 m 是开区间 (1,n) 内的合数。1979 年印本写 1≤m<n 且 m 为合数，因 1 不是合数而得到同一集合。",
+        "evidence": {
+          "audit_sha256": "d087cb644cce45b7e122723d2d7a065ec0b96bd4e7b3dd08af2f39cb98eedb65",
+          "owner_pull_request": 1,
+          "proposal_sha256": "499e4837ede8e804dc8d730ae8f9227ddf065e89f5933dd74925f319109ee404"
+        },
+        "nonvacuity": "每个阈值之后都有无界多个自然数，从 n=5 起每个候选集都含合数 4。候选集非空只保证最大值存在，仍须验证其超过指定界。",
+        "preparer": "site-publication-f8585b3a773524923d365cbdb8ef1a838f7dd0b7",
+        "reviewer": "site-review-WIal80xiWDI_K2GX2BqrKQPLtz_nl95lag9vwZylXPc",
+        "source_sha256": "d62f17f84fd53e5e7822bc11442b3846972323cef367321bde34046819bb7920",
+        "target_digest": "28413863d70e350bca31b726adc005b9fb0b620e31b4c6d0d3df1a7bafacd058"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham, Section 8, printed page 74, second question immediately after the definition of the maximum.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham recorded the exact divergence question. Bloom's index credits Erdős, Eggleton, and Selfridge for E385 as a whole. Erdős's 1979 paper mentions related work with Eggleton and Selfridge and suggests a stronger square-root-scale lower bound. Tao gave a sufficient condition on semiprime gaps and discussed the sieve parity barrier.",
+        "revision": "f8585b3a773524923d365cbdb8ef1a838f7dd0b7",
+        "sha256": "d62f17f84fd53e5e7822bc11442b3846972323cef367321bde34046819bb7920"
+      },
+      "state": "ready",
+      "target_digest": "28413863d70e350bca31b726adc005b9fb0b620e31b4c6d0d3df1a7bafacd058"
     }
   }
 }
