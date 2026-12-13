@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "28413863d70e350bca31b726adc005b9fb0b620e31b4c6d0d3df1a7bafacd058",
       "source": {
-        "revision": "671403610f52c568a79db8798248343c2466e8a1",
+        "revision": "722ada9a9c756402351c289ebae49370087694b2",
         "path": "README.md",
-        "sha256": "003bc8764565d24badae8d9e6babaa8facf09cced3ff2d151bfc55e251dbf6a7",
+        "sha256": "d38a9226a156a5996911d705285929152faaad466e6584b9c7ba9ea0ad134131",
         "authors": [
           "Paul Erdős",
           "Robert B. Eggleton",
