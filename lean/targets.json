@@ -15,16 +15,15 @@
       "state": "preparing",
       "target_digest": "28413863d70e350bca31b726adc005b9fb0b620e31b4c6d0d3df1a7bafacd058",
       "source": {
-        "revision": "722ada9a9c756402351c289ebae49370087694b2",
+        "revision": "f8585b3a773524923d365cbdb8ef1a838f7dd0b7",
         "path": "README.md",
-        "sha256": "d38a9226a156a5996911d705285929152faaad466e6584b9c7ba9ea0ad134131",
+        "sha256": "d62f17f84fd53e5e7822bc11442b3846972323cef367321bde34046819bb7920",
         "authors": [
           "Paul Erdős",
-          "Robert B. Eggleton",
-          "John L. Selfridge"
+          "Ronald L. Graham"
         ],
-        "locator": "Erdős and Graham, Section 8, printed page 74, second question after the definition of the maximum.",
-        "prior_credit": "Erdős and Graham recorded this divergence question. Tao gave a sufficient condition on gaps between semiprimes and discussed the sieve parity barrier."
+        "locator": "Erdős and Graham, Section 8, printed page 74, second question immediately after the definition of the maximum.",
+        "prior_credit": "Erdős and Graham recorded the exact divergence question. Bloom's index credits Erdős, Eggleton, and Selfridge for E385 as a whole. Erdős's 1979 paper mentions related work with Eggleton and Selfridge and suggests a stronger square-root-scale lower bound. Tao gave a sufficient condition on semiprime gaps and discussed the sieve parity barrier."
       },
       "reading": {
         "en": {
