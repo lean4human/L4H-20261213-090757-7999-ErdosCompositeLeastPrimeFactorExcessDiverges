@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does $F(n)-n\\to+\\infty$ as $n\\to\\infty$?",
+      "id": "divergence",
+      "lean_fragment": "∀ k : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n  ∃ m : ℕ, 1 < m ∧ ¬ Nat.Prime m ∧ m < n ∧\n    n + k < m + Nat.minFac m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each nonnegative integer $k$, is there an integer $N\\ge5$",
+      "id": "fixed-threshold",
+      "lean_fragment": "∀ k : ℕ, ∃ N : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使得每个整数 $n\\ge N$ 都满足 $F(n)>n+k$？",
+      "id": "eventual-domain",
+      "lean_fragment": "∀ n : ℕ, N ≤ n →\n  ∃ m : ℕ, 1 < m ∧ ¬ Nat.Prime m ∧ m < n ∧\n    n + k < m + Nat.minFac m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F(n)=\\max_{\\substack{1<m<n\\\\ m\\text{ 为合数}}}\\bigl(m+p(m)\\bigr).$$",
+      "id": "composite-witness",
+      "lean_fragment": "1 < m ∧ ¬ Nat.Prime m ∧ m < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each composite positive integer $m$, let $p(m)$ be its least prime divisor.",
+      "id": "least-prime-factor",
+      "lean_fragment": "Nat.minFac m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximum exists because the set is finite and contains the value for the composite integer four.",
+      "id": "finite-maximum",
+      "lean_fragment": "∃ m : ℕ, 1 < m ∧ ¬ Nat.Prime m ∧ m < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F(n)>n+k$",
+      "id": "strict-excess",
+      "lean_fragment": "n + k < m + Nat.minFac m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f8585b3a773524923d365cbdb8ef1a838f7dd0b7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for a composite witness at every sufficiently large cutoff for each fixed nonnegative bound. A refutation would exhibit one fixed bound and arbitrarily large cutoffs where every eligible composite fails to exceed it.",
+      "credit": "Erdős and Graham recorded the exact second question on printed page 74 of their 1980 monograph. Bloom's index credits Erdős, Eggleton, and Selfridge for E385 as a whole. Erdős's 1979 paper mentions related joint work and suggests a stronger square-root-scale lower bound. Tao identified a sufficient condition on semiprime gaps and discussed the sieve parity barrier.",
+      "motivation": "A composite below a cutoff can exceed the cutoff after its least prime factor is added. The second question asks whether the greatest such excess eventually exceeds every fixed bound.",
+      "statement": "Does $F(n)-n\\to+\\infty$ as $n\\to\\infty$? Equivalently, for each nonnegative integer $k$, is there an integer $N\\ge5$ such that $F(n)>n+k$ for every integer $n\\ge N$?",
+      "title": "Erdős Problem 385 on divergence of the excess for composites and their least prime factors"
+    },
+    "zh": {
+      "contribution": "形式化目标要求对每个固定非负界，在相应截点之后的每个位置都找到一个合数见证。否证需要一个固定界以及任意大的失败位置，在这些位置下所有合数都无法严格超过该界。",
+      "credit": "Erdős 与 Graham 在一九八〇年专著印本第七十四页记录了确切的第二问。Bloom 的索引将 E385 整题归于 Erdős、Eggleton 和 Selfridge。Erdős 一九七九年的论文提及相关合著并设想更强的平方根尺度下界。Tao 给出关于半素数间距的充分条件并讨论筛法的奇偶障碍。",
+      "motivation": "截点以下的合数加上其最小素因子后可能越过截点。第二问研究这种最大盈余是否最终超过每个固定界。",
+      "statement": "当 $n\\to\\infty$ 时，$F(n)-n$ 是否趋于正无穷？等价地，对每个非负整数 $k$，是否存在整数 $N\\ge5$，使得每个整数 $n\\ge N$ 都满足 $F(n)>n+k$？",
+      "title": "合数及其最小素因子之和超过截点的差趋于无穷（Erdős 第 385 题第二问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-090757-7999-ErdosCompositeLeastPrimeFactorExcessDiverges",
+  "review_scope": {
+    "boundary_cases": "n=N 包括在尾部。n=5 时 F(5)=6，n=8 时 F(8)=8。等于 n+k 无法满足严格超越，单个失败位置可被提高后的截点排除。",
+    "correspondence": {
+      "conclusion": "对每个固定 k，存在一个自然数截点 N，使每个 n≥N 都有合数 m 满足 n+k<m+p(m)。",
+      "correspondence": "有限非空的合数候选集取得最大值，因此最大值严格超过 n+k 与存在严格超越的候选项等价。非负整数界在实数界中共尾。自然数截断差严格超过 k 也等价于 F(n)>n+k。",
+      "definitions": "p(m) 是 m 的最小素因子。对 n≥5，F(n) 是所有小于 n 的合数给出的 m+p(m) 的最大值。",
+      "hypotheses": "k 为非负整数，N 可依赖 k。每个 n≥N 各自选择满足 1<m<n 的合数见证。将 N 提高到至少 5 即可使用冻结题面的最大值定义。",
+      "reviewer": "site-review-WIal80xiWDI_K2GX2BqrKQPLtz_nl95lag9vwZylXPc",
+      "scope": "第一问及 E430 的合数序列读法对应 k=0。第二问涵盖每个非负整数界。其否定要求同一固定界在无界多个 n 处失败。指定文献未给出第二问的完整证明或否证。",
+      "source_statement": "1980 年专著印本第 74 页在定义 F(n) 后先问最终是否 F(n)>n，随后问 F(n)−n 是否趋于正无穷。冻结题目对应第二问。[印本第 74 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70)"
+    },
+    "dependencies": "冻结目标使用 Mathlib 的自然数素性、最小素因子及序加法。与固定上游的对应依赖有限集取最大值和自然数截断差的逐点等价。新版两语题面与管理详情一致，各十处公式均通过 KaTeX 0.19.1 严格渲染。",
+    "domains": "充分大的整数 n 与自然数 n 的尾部相同。候选 m 是开区间 (1,n) 内的合数。1979 年印本写 1≤m<n 且 m 为合数，因 1 不是合数而得到同一集合。",
+    "nonvacuity": "每个阈值之后都有无界多个自然数，从 n=5 起每个候选集都含合数 4。候选集非空只保证最大值存在，仍须验证其超过指定界。",
+    "preparer": "site-publication-f8585b3a773524923d365cbdb8ef1a838f7dd0b7",
+    "reviewer": "site-review-WIal80xiWDI_K2GX2BqrKQPLtz_nl95lag9vwZylXPc",
+    "source_sha256": "d62f17f84fd53e5e7822bc11442b3846972323cef367321bde34046819bb7920",
+    "target_digest": "28413863d70e350bca31b726adc005b9fb0b620e31b4c6d0d3df1a7bafacd058"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Erdős and Graham, Section 8, printed page 74, second question immediately after the definition of the maximum.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham recorded the exact divergence question. Bloom's index credits Erdős, Eggleton, and Selfridge for E385 as a whole. Erdős's 1979 paper mentions related work with Eggleton and Selfridge and suggests a stronger square-root-scale lower bound. Tao gave a sufficient condition on semiprime gaps and discussed the sieve parity barrier.",
+    "revision": "f8585b3a773524923d365cbdb8ef1a838f7dd0b7",
+    "sha256": "d62f17f84fd53e5e7822bc11442b3846972323cef367321bde34046819bb7920"
+  },
+  "source_digest": "d62f17f84fd53e5e7822bc11442b3846972323cef367321bde34046819bb7920",
+  "sources": {
+    "README.md": {
+      "sha256": "d62f17f84fd53e5e7822bc11442b3846972323cef367321bde34046819bb7920"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n  ∃ m : ℕ, 1 < m ∧ ¬ Nat.Prime m ∧ m < n ∧\n    n + k < m + Nat.minFac m\n)\n",
+    "state": "preparing",
+    "target_digest": "28413863d70e350bca31b726adc005b9fb0b620e31b4c6d0d3df1a7bafacd058"
+  },
+  "target_id": "proposition"
+}

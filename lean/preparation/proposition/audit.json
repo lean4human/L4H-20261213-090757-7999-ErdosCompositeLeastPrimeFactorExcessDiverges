@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=5 时 F(5)=6。同一位置对界 k=0 成功，对界 k=1 因取等号而失败，显示严格式保留了阈值语义。",
+      "clause": "divergence",
+      "conclusion": "在每个尾部点，有限最大值严格超过 n+k 当且仅当至少一个合数候选项严格超过 n+k，正是目标的存在见证。",
+      "definitions": "F(n) 取小于 n 的合数与其最小素因子之和的最大值。第 74 页第二问取此最大值减去截点 n。",
+      "dependencies": "若 F(n)≤n，自然数截断差为零，两个严格式均失败。若 F(n)>n，普通加减法给出 k<F(n)−n 当且仅当 n+k<F(n)。",
+      "hypotheses": "极限沿自然数的尾部取值。对每个 k 可将阈值增大到至少 5，使尾部各点的最大值均有定义。",
+      "nonvacuity": "每个自然数阈值之后都有无穷多个 n。合数 4 保证候选非空，但其值恒为 6，只能见证有限多个截点。",
+      "quantifiers": "趋于正无穷要求每个实数界都在整个尾部被超过。非负整数界在实数界中共尾，因此逐个检验这些整数界即可。",
+      "scope_and_credit": "1980 年专著的 Erdős 与 Graham 记录了确切的发散问题。1979 年论文只在所引段落给出一个可蕴含该发散的更强设想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 可以取零。自然数量上的严格超过 k 等价于达到至少 k+1，因此也覆盖上游所用的非严格最终下界。",
+      "clause": "fixed-threshold",
+      "conclusion": "每个 k 可有相应的保证范围。若在所有 k 下共用一个 N，在固定 n≥max(N,5) 处就会要求一个有限值超过任意整数。",
+      "definitions": "k 表示合数加其最小素因子后须超过 n 的固定额度，N 表示开始检查这个额度的截点。",
+      "dependencies": "从实数极限可直接取整数界 k。反向对任意实数界 R 取非负整数 k≥R，最终超过 k 即最终超过 R。",
+      "hypotheses": "冻结题面要求 N≥5。若形式目标给出更小的 N，取 max(N,5) 后仍位于原来保证的尾部。",
+      "nonvacuity": "每个 n 的候选集有限，使固定 n 的最大盈余有界。N 对 k 的依赖正是渐近增长量词的实质。",
+      "quantifiers": "先对每个自然数 k 作全称量化，再选 N。N 可依赖 k，并且在随后考察的所有 n 上共用。",
+      "scope_and_credit": "第 74 页第一句只要求最终超过零，第二句要求每个非负固定界。固定上游分别以 parts.i 和 parts.ii 登记两句。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "尾部包含 n=N。n=8 的 F(8)=8 只给出一个 k=0 的失败位置，可以被提高后的阈值排除。",
+      "clause": "eventual-domain",
+      "conclusion": "否定要求一个固定 k，使每个阈值之后都有一个 n，其下所有合数均满足 m+p(m)≤n+k。失败集合无界等价于无限。",
+      "definitions": "条件 N≤n 决定该位置是否须检查。合数 m 自身仍受严格上界 m<n 的约束。",
+      "dependencies": "否定时依次交换 k、N、n 的量词，并将不存在严格超越的合数改写为每个候选合数均满足非严格反向不等式。",
+      "hypotheses": "对截点提高到至少 5 的尾部，整数 n 与自然数 n 取到相同的位置，并且这些位置的最大值均存在。",
+      "nonvacuity": "任给 N 均有 n≥N。单个合数的值 m+p(m) 固定，因此不能为无界多个截点提供严格超越。",
+      "quantifiers": "每个 k 对应的 N 之后，对所有 n 都有见证。内层的存在量词允许合数 m 随 k 和 n 改变。",
+      "scope_and_credit": "以 k=0 得到的无界失败集合可直接否证第一问。第二问的一般否证可使用正的 k，允许失败位置仍有正盈余。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "候选条件排除 0、1、素数和 n 本身。若容许合数 n 成为候选，它自带正的最小素因子并会改变比较。",
+      "clause": "composite-witness",
+      "conclusion": "每个 Lean 见证都属于定义最大值的候选集合。反向，达到最大值的合数符合 Lean 的三个候选条件。",
+      "definitions": "自然数大于 1 且非素数当且仅当是合数。因此 Lean 的三个合取条件精确刻画小于 n 的合数。",
+      "dependencies": "第 73 页定义的最小素因子要求相应整数有素因子。1979 年论文的合数限定明确了第 74 页简写的适用域。",
+      "hypotheses": "1979 年印本要求 1≤m<n 且 m 为合数。合数条件已经排除 1，所以冻结稿可等价地写 1<m<n。",
+      "nonvacuity": "4 是最小合数，故每个 n≥5 均有有效候选。更小截点的空候选集合只影响有限前缀。",
+      "quantifiers": "在每个 k 和尾部 n 下，目标从自然数中存在量化 m，并对同一个 m 同时施加素性与大小条件。",
+      "scope_and_credit": "1979 年原作者 Erdős 明写左侧合数的候选范围。随后的论文段落转向右侧的 n+i，属于另一个问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=4 的最小素因子为 2。0 和 1 的算术边界已由 1<m 排除，因而不会影响目标的最小因子语义。",
+      "clause": "least-prime-factor",
+      "conclusion": "最大值使用 m 的最小素因子加到 m 上。改用较大的素因子可能改变是否超越，例如 m=10 时因子 2 和 5 会给出不同的和。",
+      "definitions": "Nat.minFac m 表示自然数 m 的最小素因子。1980 年第 73 页与 1979 年第 73 页都将小写 p 用于最小素因子。",
+      "dependencies": "每个合数的最小素因子至多为其平方根，结合 m<n 即得 F(n)<n+√n，也据此辨明 1979 年所印平凡界的方向笔误。",
+      "hypotheses": "见证被限定为大于 1 的非素自然数，所以它有素因子且最小素因子按通常算术定义。",
+      "nonvacuity": "每个合数都有素因子，最小素因子是可确定的素数。合数 4 在每个 n≥5 的候选集合中实际给出值 6。",
+      "quantifiers": "每个被选中的合数见证 m 各自取它的最小素因子。取因子的输入与不等式加法左项使用同一个 m。",
+      "scope_and_credit": "第 73 页专著中的小写 p 定义适用于随后最大值。该页相邻讲述二项式系数的结果与本问使用的合数集合不同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=5 时仅有合数候选 4，最大值为 6。n≤4 的空集约定只会改变有限前缀，对最终断言无影响。",
+      "clause": "finite-maximum",
+      "conclusion": "若最大值超过 n+k，取达到它的候选项。若已有候选项超过 n+k，则最大值至少等于该项，故也严格超过。",
+      "definitions": "候选值集合由严格小于 n 的合数各给出一个整数值。有限上界和 m=4 分别保证该集合有限、非空。",
+      "dependencies": "固定上游使用自然数值域的上确界。有限非空保证该上确界是实际达到的最大值，使存在见证的改写成立。",
+      "hypotheses": "对 n≥5 有 4<n，且 4 是合数。于是候选集合含 6，最大值由其中某个合数实际达到。",
+      "nonvacuity": "达到最大值与通过阈值比较是两项事实。比如 n=6 时唯一候选 4 确定了最大值 6，仍无法给出正盈余。",
+      "quantifiers": "每个 n≥5 都单独在其合数候选集上取最大值。给定 k 时，达到最大值的 m 可作为该 n 的见证。",
+      "scope_and_credit": "沿素数 q 取 n=q²+1 时，候选 q² 给出盈余至少 q−1。第二问要求覆盖所有充分大 n，包含远多于这一子列的截点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取等号时无法通过严格式。n=8 的合数 4 与 6 分别给出 6 与 8，因此 k=0 在该点失败。",
+      "clause": "strict-excess",
+      "conclusion": "等价的否定逐点要求每个候选的和至多为 n+k。要否证第二问，还要给出同一固定 k 下任意大的此类位置。",
+      "definitions": "比较量是 m+p(m)。在 m<n 时，超过 n+k 也可表为最小素因子严格大于间距 n−m 加上 k。",
+      "dependencies": "对非负 k，严格超过 k 与达到 k+1 相同。由此可在固定上游自然数 atTop 的非严格界与冻结严格式之间双向转换。",
+      "hypotheses": "严格比较仅对满足 1<m<n 的合数见证成立。候选为素数或者取 m=n 都会改变原题检验范围。",
+      "nonvacuity": "奇数 n≥5 可取偶合数 n−1，给出盈余 1。偶数 n≥6 的候选 n−2 可给出零盈余，显示非空集合可以落在严格边界。",
+      "quantifiers": "对每个固定 k，尾部内每个 n 都须至少有一个合数通过严格比较。不同位置可使用不同候选。",
+      "scope_and_credit": "第 85 页的序列按最小素因子是否严格大于距 n 的间距筛选，出现合数只给出 k=0 的见证。Adenwalla 的等价观察对应第一问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "499e4837ede8e804dc8d730ae8f9227ddf065e89f5933dd74925f319109ee404",
+  "repository": "lean4human/L4H-20261213-090757-7999-ErdosCompositeLeastPrimeFactorExcessDiverges",
+  "reviewer_operation": "site-review-WIal80xiWDI_K2GX2BqrKQPLtz_nl95lag9vwZylXPc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "两项归功修订均满足。第 74 页引用的 origin.sourceYear 为 1980，origin.proposers 为空，保留可核对的出版年份。冻结稿和管理登记列 Paul Erdős 与 Ronald L. Graham，并在同一归功说明中明确二人记录了确切的第二问。该说明将 Erdős、Eggleton、Selfridge 的三人归属明确限定为 Bloom 索引中的 E385 整题。Erdős 的 1979 年独著原文仅明确说三人合著含许多相关问题，并给出更强的可能下界。精确小问的出版记录与整题归属现各有对应出处。[1980 年专著第 74 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=70) · [1979 年论文第 73 页](https://users.renyi.hu/~p_erdos/1979-23.pdf#page=3) · [Bloom 的 E385 索引](https://www.erdosproblems.com/385)\n\n管理详情和审核坐标同为第 6 版，冻结稿与目标链接指向同一提交。目标字节的 SHA-256 与该版审核坐标一致。七组摘录均逐字出现在新版冻结稿和 Target.lean。印本第 73 页定义小写 p 为最小素因子，第 74 页分别提出最终正盈余与盈余发散。1979 年的合数限定消解了下端点歧义。第 85 页的 E430 在其现代例子所支持的排除 1 的解读下，逐项检验最小素因子是否大于 n 与该项之差，因此对应第一问。E385 索引在解释这一对应时误用了减号，定义和 E430 的条件都给出加号。[1980 年第 73 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=69) · [1980 年第 85 页](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=81) · [E430 索引](https://www.erdosproblems.com/430)\n\nTao 的条件要求因子尺度受限的半素数间距足够小，使截点左侧有合数的最小素因子能够压过它距截点的距离及任何固定盈余界。该条件可推出两问，筛法奇偶障碍则说明这条研究路径的困难。固定上游将第二问登记为开放命题。所审文献未见覆盖所有充分大截点的完整证明或产生无界失败截点的完整否证。[Tao](https://terrytao.wordpress.com/2024/08/19/erdos-problem-385-the-parity-problem-and-siegel-zeroes/) · [固定上游第二问](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/385.lean#L64)",
+  "source_digest": "d62f17f84fd53e5e7822bc11442b3846972323cef367321bde34046819bb7920",
+  "target_id": "proposition"
+}
