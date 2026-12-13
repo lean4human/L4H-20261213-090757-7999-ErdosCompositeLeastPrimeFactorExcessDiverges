@@ -18,13 +18,13 @@ The maximum exists because the set is finite and contains the value for the comp
 
 ## Source attribution
 
-Authors: Paul Erdős, Robert B. Eggleton, John L. Selfridge
+Authors: Paul Erdős, Ronald L. Graham
 
-Location: Erdős and Graham, Section 8, printed page 74, second question after the definition of the maximum.
+Location: Erdős and Graham, Section 8, printed page 74, second question immediately after the definition of the maximum.
 
-Erdős and Graham recorded this divergence question. Tao gave a sufficient condition on gaps between semiprimes and discussed the sieve parity barrier.
+Erdős and Graham recorded the exact divergence question. Bloom's index credits Erdős, Eggleton, and Selfridge for E385 as a whole. Erdős's 1979 paper mentions related work with Eggleton and Selfridge and suggests a stronger square-root-scale lower bound. Tao gave a sufficient condition on semiprime gaps and discussed the sieve parity barrier.
 
-Previous manuscript commit: `671403610f52c568a79db8798248343c2466e8a1`
+Previous manuscript commit: `722ada9a9c756402351c289ebae49370087694b2`
 
 ## 中文题名
 
